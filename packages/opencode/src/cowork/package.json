@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@opencode-ai/cowork-tools",
+  "version": "0.1.0",
+  "description": "Enhanced tools and file system integration for Cowork",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./manager": "./src/tools/manager.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode-ai/cowork": "workspace:*",
+    "zod": "catalog:",
+    "uuid": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "@types/uuid": "catalog:"
+  }
+}
