@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@opencode-ai/cowork-remote",
+  "version": "0.1.0",
+  "description": "Claude Cowork Remote Sync Implementation (Happylib integration)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./realtime": "./src/sync/realtime.ts",
+    "./crypto": "./src/sync/crypto.ts",
+    "./transport": "./src/sync/transport.ts",
+    "./sync": "./src/sync/index.ts",
+    "./session": "./src/session/remote.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "bun test",
+    "test:watch": "bun test --watch",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@opencode-ai/cowork": "workspace:*",
+    "zod": "catalog:",
+    "crypto": "npm:*",
+    "uuid": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "@types/uuid": "catalog:"
+  }
+}
